@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalPulse — Señales de trading explicadas en tu WhatsApp</title>
+    <meta name="description" content="Recibe señales de trading personalizadas con análisis técnico e IA directamente en tu WhatsApp. Únete a la lista de espera.">
+    <meta property="og:title" content="SignalPulse — Señales de trading explicadas en tu WhatsApp">
+    <meta property="og:description" content="Recibe alertas de compra/venta con razonamiento claro, sin humo. Personaliza tu watchlist de cripto, forex y acciones.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET Y BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0b1219;
+            --bg-secondary: #101b26;
+            --bg-card: #162330;
+            --text-primary: #eef2f6;
+            --text-secondary: #b0c4d9;
+            --accent-green: #2ecc71;
+            --accent-cyan: #2bc5b4;
+            --accent-dark-cyan: #1f9e8e;
+            --accent-gold: #f1c40f;
+            --border-light: #2a3a4a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            --radius: 16px;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0 1.25rem;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 0 3rem;
+        }
+
+        /* --- NAV --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-cta {
+            background-color: var(--accent-cyan);
+            color: #0b1219;
+            font-weight: 600;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            transition: background var(--transition), transform var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-dark-cyan);
+            transform: scale(1.02);
+        }
+
+        /* --- BOTONES GENERALES --- */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-cyan);
+            color: #0b1219;
+            font-weight: 600;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            border: none;
+            font-size: 1rem;
+            transition: background var(--transition), transform var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-dark-cyan);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            border: 1.5px solid var(--accent-cyan);
+            transition: all var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-cyan);
+            color: #0b1219;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            padding: 2rem 0 3rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            max-width: 800px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Mockup WhatsApp */
+        .mockup-whatsapp {
+            background: #1f2d3d;
+            border-radius: 24px;
+            padding: 1.5rem 1rem;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .whatsapp-bubble {
+            background: #075e54;
+            color: #fff;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px 18px 18px 4px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            position: relative;
+            max-width: 100%;
+        }
+
+        .whatsapp-bubble strong {
+            color: #b7f0d0;
+        }
+
+        .whatsapp-bubble .signal-badge {
+            display: inline-block;
+            background: #2ecc71;
+            color: #0b1219;
+            font-weight: 700;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            margin-right: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .whatsapp-bubble .timestamp {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            padding: 3.5rem 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title span {
+            color: var(--accent-cyan);
+        }
+
+        /* --- CÓMO FUNCIONA (pasos) --- */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: transform var(--transition), border var(--transition);
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-cyan);
+        }
+
+        .step-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- CARACTERÍSTICAS (6 tarjetas) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--accent-cyan);
+            transition: background var(--transition);
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- PRICING --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            border: 1px solid var(--border-light);
+            text-align: center;
+            transition: transform var(--transition), border var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pricing-card.recommended {
+            border-color: var(--accent-cyan);
+            background: #10222e;
+            position: relative;
+        }
+
+        .pricing-card.recommended::before {
+            content: "RECOMENDADO";
+            position: absolute;
+            top: -0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-cyan);
+            color: #0b1219;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            letter-spacing: 0.5px;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            padding: 0.5rem 0;
+        }
+
+        .pricing-card li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-card li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* --- FAQ --- */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+        }
+
+        .faq-item h4 {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-primary);
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- FORMULARIO --- */
+        .form-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid var(--border-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            border: 1px solid var(--border-light);
+            background: #0f1a26;
+            color: #fff;
+            font-size: 1rem;
+            transition: border var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .form-group .hint {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .form-success {
+            display: none;
+            background: #0f2a1f;
+            border-left: 4px solid var(--accent-green);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            color: #b7f0d0;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 2.5rem 0 1.5rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.5rem;
+        }
+
+        /* --- RESPONSIVE (móvil primero) --- */
+        @media (min-width: 640px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero {
+                flex-direction: row;
+                align-items: center;
+                gap: 3rem;
+            }
+            .hero-content {
+                flex: 1;
+                align-items: flex-start;
+                text-align: left;
+            }
+            .hero-actions {
+                justify-content: flex-start;
+            }
+            .mockup-whatsapp {
+                flex: 1;
+                max-width: 480px;
+            }
+            .steps-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* --- utilidades --- */
+        .text-center {
+            text-align: center;
+        }
+        .mt-2 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.75rem; }
+        .gap-1 { gap: 0.75rem; }
+        .flex-center { display: flex; justify-content: center; }
+
+        /* animación sutil */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- NAV -->
+        <nav>
+            <span class="logo">SignalPulse</span>
+            <a href="#waitlist" class="nav-cta">Únete a la lista de espera</a>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero fade-up" id="hero">
+            <div class="hero-content">
+                <h1>Señales de trading <span>explicadas</span>, directas a tu <span>WhatsApp</span></h1>
+                <p>Análisis técnico + IA, cada 4 horas. Sin ruido, sin humo. Tú eliges tus activos.</p>
+                <div class="hero-actions">
+                    <a href="#waitlist" class="btn-primary">Únete a la lista de espera</a>
+                </div>
+            </div>
+            <div class="mockup-whatsapp">
+                <div class="whatsapp-bubble">
+                    <span class="signal-badge">COMPRA</span> <strong>BTC/USDT</strong> · Confianza: Alta<br>
+                    RSI en sobreventa y rebote sobre la media de 50. Sentimiento de noticias positivo.
+                    <span class="timestamp">📱 hoy, 14:30</span>
+                </div>
+                <div style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.5rem; text-align: right; opacity: 0.7;">
+                    ⚡ alerta personalizada
+                </div>
+            </div>
+        </section>
+
+        <!-- CÓMO FUNCIONA -->
+        <section id="como-funciona" class="fade-up">
+            <h2 class="section-title">Cómo funciona <span>SignalPulse</span></h2>
+            <div class="steps-grid">
+                <div class="step-card"><span class="step-icon">📋</span><h3>1. Elige tus activos</h3><p>Selecciona cripto, forex o acciones en tu watchlist.</p></div>
+                <div class="step-card"><span class="step-icon">🤖</span><h3>2. IA analiza el mercado</h3><p>Nuestro sistema revisa indicadores y noticias cada 4h.</p></div>
+                <div class="step-card"><span class="step-icon">📲</span><h3>3. Recibe señales en WhatsApp</h3><p>Alertas claras con el razonamiento detrás.</p></div>
+                <div class="step-card"><span class="step-icon">🎯</span><h3>4. Decides tú</h3><p>Con mejor información, sin presión.</p></div>
+            </div>
+        </section>
+
+        <!-- CARACTERÍSTICAS -->
+        <section id="caracteristicas" class="fade-up">
+            <h2 class="section-title">Características <span>clave</span></h2>
+            <div class="features-grid">
+                <div class="feature-card"><h4>📊 Análisis técnico + noticias con IA</h4><p>Combinamos RSI, medias, soportes y noticias para señales más sólidas.</p></div>
+                <div class="feature-card"><h4>⚡ Alertas instantáneas por WhatsApp</h4><p>Llegan al instante, sin necesidad de abrir la app.</p></div>
+                <div class="feature-card"><h4>🎯 Watchlist 100% personalizada</h4><p>Tú decides qué activos vigilar, sin distracciones.</p></div>
+                <div class="feature-card"><h4>🌍 Cripto, forex y acciones</h4><p>Más de 50 activos disponibles en una sola herramienta.</p></div>
+                <div class="feature-card"><h4>📈 Señales con nivel de confianza</h4><p>Cada alerta incluye un grado de certeza para que valores el riesgo.</p></div>
+                <div class="feature-card"><h4>🧠 Razonamiento explicado</h4><p>No solo "compra ahora": te decimos por qué.</p></div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing" class="fade-up">
+            <h2 class="section-title">Planes <span>mensuales</span></h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <div class="price">15 € <small>/mes</small></div>
+                    <ul>
+                        <li>Hasta 5 activos vigilados</li>
+                        <li>Análisis cada 4h</li>
+                        <li>Alertas por WhatsApp</li>
+                    </ul>
+                    <a href="#waitlist" class="btn-outline">Reservar plaza</a>
+                </div>
+                <div class="pricing-card recommended">
+                    <h3>Pro</h3>
+                    <div class="price">30 € <small>/mes</small></div>
+                    <ul>
+                        <li>Hasta 20 activos vigilados</li>
+                        <li>Prioridad de análisis</li>
+                        <li>Alertas por WhatsApp</li>
+                        <li>Soporte preferente</li>
+                    </ul>
+                    <a href="#waitlist" class="btn-primary">Reservar plaza</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="fade-up">
+            <h2 class="section-title">Preguntas <span>frecuentes</span></h2>
+            <div class="faq-grid">
+                <div class="faq-item"><h4>¿Es asesoramiento financiero?</h4><p>No. Las señales son informativas y educativas. El trading conlleva riesgo.</p></div>
+                <div class="faq-item"><h4>¿Cómo recibo las señales?</h4><p>Directamente por WhatsApp, con explicaciones claras y nivel de confianza.</p></div>
+                <div class="faq-item"><h4>¿Qué activos puedo vigilar?</h4><p>Criptomonedas, forex y acciones. Tú eliges los que te interesan.</p></div>
+                <div class="faq-item"><h4>¿Con qué frecuencia llegan las alertas?</h4><p>Análisis automático cada 4 horas. Si hay señal, la recibes al instante.</p></div>
+                <div class="faq-item"><h4>¿Puedo cancelar cuando quiera?</h4><p>Sí. Sin permanencia, cancelas desde tu panel cuando desees.</p></div>
+                <div class="faq-item"><h4>¿Cuándo estará disponible?</h4><p>Estamos en fase de validación. Apúntate a la lista de espera para ser el primero.</p></div>
+            </div>
+        </section>
+
+        <!-- FORMULARIO LISTA DE ESPERA -->
+        <section id="waitlist" class="fade-up">
+            <h2 class="section-title">Reserva tu plaza <span>ahora</span></h2>
+            <div class="form-section">
+                <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">Sé de los primeros en acceder a SignalPulse.</p>
+                <form id="waitlistForm" novalidate>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp (opcional)</label>
+                        <input type="tel" id="whatsapp" placeholder="+34 600 000 000">
+                        <div class="hint">Incluye prefijo de tu país.</div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;">Reservar mi plaza</button>
+                </form>
+                <div id="formSuccess" class="form-success">
+                    ✅ ¡Gracias! Te mantendremos informado. Revisa tu correo.
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div style="text-align: center; font-weight: 600; font-size: 1.2rem;">SignalPulse</div>
+            <div class="footer-links">
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+                <a href="#">Contacto</a>
+            </div>
+            <div class="disclaimer">
+                SignalPulse no constituye asesoramiento financiero. El trading conlleva riesgo de pérdida de capital. Las señales son puramente informativas y educativas.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // --- CONFIGURACIÓN ---
+            // 🔥 CAMBIA ESTA URL POR LA DE TU WEBHOOK DE N8N
+            const WAITLIST_ENDPOINT = "REEMPLAZAR_URL";
+
+            // --- ELEMENTOS ---
+            const form = document.getElementById('waitlistForm');
+            const emailInput = document.getElementById('email');
+            const whatsappInput = document.getElementById('whatsapp');
+            const successDiv = document.getElementById('formSuccess');
+
+            // --- INTERSECTION OBSERVER (animaciones fade-up) ---
+            const fadeEls = document.querySelectorAll('.fade-up');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.2 });
+                fadeEls.forEach(el => observer.observe(el));
+            } else {
+                fadeEls.forEach(el => el.classList.add('visible'));
+            }
+
+            // --- ENVÍO FORMULARIO ---
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = emailInput.value.trim();
+                if (!email || !email.includes('@')) {
+                    alert('Por favor, ingresa un email válido.');
+                    emailInput.focus();
+                    return;
+                }
+
+                const whatsapp = whatsappInput.value.trim();
+                const payload = { email, whatsapp: whatsapp || '' };
+
+                // Si endpoint es el placeholder, simular éxito
+                if (WAITLIST_ENDPOINT === "REEMPLAZAR_URL") {
+                    // simulación
+                    successDiv.classList.add('show');
+                    form.reset();
+                    return;
+                }
+
+                try {
+                    const response = await fetch(WAITLIST_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        successDiv.classList.add('show');
+                        form.reset();
+                    } else {
+                        alert('Hubo un error. Inténtalo de nuevo más tarde.');
+                    }
+                } catch (error) {
+                    alert('Error de conexión. Verifica tu internet o inténtalo más tarde.');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
