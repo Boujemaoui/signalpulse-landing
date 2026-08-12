@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalPulse - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0b1219;
+            --bg-secondary: #101b26;
+            --bg-card: #162330;
+            --text-primary: #eef2f6;
+            --text-secondary: #b0c4d9;
+            --accent-green: #2ecc71;
+            --accent-cyan: #2bc5b4;
+            --accent-dark-cyan: #1f9e8e;
+            --border-light: #2a3a4a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            --radius: 16px;
+            --transition: 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .badge {
+            background: var(--accent-green);
+            color: #0b1219;
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+
+        .stat-card .change {
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            margin-top: 0.25rem;
+        }
+
+        /* FILTROS */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+        }
+
+        .filters input,
+        .filters select {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        /* TABLA */
+        .table-container {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            overflow-x: auto;
+            padding: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background: var(--bg-card);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-badge.new {
+            background: var(--accent-cyan);
+            color: #0b1219;
+        }
+
+        .status-badge.contacted {
+            background: #f39c12;
+            color: #0b1219;
+        }
+
+        .status-badge.converted {
+            background: var(--accent-green);
+            color: #0b1219;
+        }
+
+        .btn {
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: var(--accent-cyan);
+            color: #0b1219;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+        }
+
+        /* LOADING */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .filters {
+                flex-direction: column;
+            }
+            .filters input,
+            .filters select {
+                min-width: 100%;
+            }
+            .nav-links {
+                font-size: 0.85rem;
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- NAV -->
+        <nav>
+            <span class="logo">📊 SignalPulse</span>
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#" target="_blank">Landing Page</a>
+                <span class="badge">Beta</span>
+            </div>
+        </nav>
+
+        <!-- STATS -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="label">Total Leads</div>
+                <div class="value" id="totalLeads">0</div>
+                <div class="change">⬆️ Creciendo</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Hoy</div>
+                <div class="value" id="todayLeads">0</div>
+                <div class="change">📅 Nuevos hoy</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Esta semana</div>
+                <div class="value" id="weekLeads">0</div>
+                <div class="change">📆 Últimos 7 días</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Tasa de conversión</div>
+                <div class="value" id="conversionRate">0%</div>
+                <div class="change">🎯 Objetivo: 15%</div>
+            </div>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar por email..." />
+            <select id="statusFilter">
+                <option value="all">Todos los estados</option>
+                <option value="new">Nuevo</option>
+                <option value="contacted">Contactado</option>
+                <option value="converted">Convertido</option>
+            </select>
+            <select id="sortFilter">
+                <option value="newest">Más reciente</option>
+                <option value="oldest">Más antiguo</option>
+            </select>
+            <button class="btn" onclick="loadLeads()">🔄 Actualizar</button>
+        </div>
+
+        <!-- TABLA -->
+        <div class="table-container">
+            <div id="loadingMessage" class="loading">Cargando leads</div>
+            <div id="tableContent" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Email</th>
+                            <th>WhatsApp</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTableBody">
+                        <!-- Los datos se cargan aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="icon">📭</div>
+                <p>No hay leads registrados aún</p>
+                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Comparte tu landing page para empezar a recibir registros</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        // 🔥 CAMBIA ESTA URL POR LA DE TU N8N PARA OBTENER LEADS
+        const N8N_LEADS_ENDPOINT = "REEMPLAZAR_URL_GET_LEADS";
+
+        // Datos de ejemplo (para demostración)
+        const demoLeads = [
+            { fecha: '2026-08-12 14:30', email: 'juan@email.com', whatsapp: '+34 600 111 222', estado: 'new' },
+            { fecha: '2026-08-12 12:15', email: 'maria@email.com', whatsapp: '+34 600 333 444', estado: 'contacted' },
+            { fecha: '2026-08-11 18:45', email: 'carlos@email.com', whatsapp: '+34 600 555 666', estado: 'converted' },
+            { fecha: '2026-08-11 10:20', email: 'ana@email.com', whatsapp: '+34 600 777 888', estado: 'new' },
+            { fecha: '2026-08-10 09:00', email: 'pedro@email.com', whatsapp: '+34 600 999 000', estado: 'new' },
+        ];
+
+        // Estado global
+        let leadsData = [];
+
+        // --- FUNCIONES ---
+
+        // Cargar leads desde n8n o usar demo
+        async function loadLeads() {
+            const loading = document.getElementById('loadingMessage');
+            const tableContent = document.getElementById('tableContent');
+            const emptyState = document.getElementById('emptyState');
+            
+            loading.style.display = 'block';
+            tableContent.style.display = 'none';
+            emptyState.style.display = 'none';
+
+            try {
+                // Si tienes endpoint real, usa fetch
+                if (N8N_LEADS_ENDPOINT !== "REEMPLAZAR_URL_GET_LEADS") {
+                    const response = await fetch(N8N_LEADS_ENDPOINT);
+                    if (response.ok) {
+                        const data = await response.json();
+                        leadsData = data.leads || [];
+                    } else {
+                        throw new Error('Error al cargar datos');
+                    }
+                } else {
+                    // Usar datos de demo
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    leadsData = [...demoLeads];
+                }
+
+                // Actualizar estadísticas
+                updateStats();
+
+                // Renderizar tabla
+                renderTable();
+
+                loading.style.display = 'none';
+                if (leadsData.length > 0) {
+                    tableContent.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'block';
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                loading.textContent = '❌ Error al cargar datos. Usando datos de ejemplo...';
+                loading.style.display = 'block';
+                leadsData = [...demoLeads];
+                updateStats();
+                renderTable();
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    tableContent.style.display = 'block';
+                }, 1500);
+            }
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const total = leadsData.length;
+            const today = new Date().toISOString().split('T')[0];
+            const todayLeads = leadsData.filter(l => l.fecha && l.fecha.startsWith(today)).length;
+            
+            // Últimos 7 días
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            const weekLeads = leadsData.filter(l => {
+                if (!l.fecha) return false;
+                const date = new Date(l.fecha);
+                return date >= weekAgo;
+            }).length;
+
+            // Tasa de conversión (ejemplo: 10% de los leads se convierten)
+            const converted = leadsData.filter(l => l.estado === 'converted').length;
+            const rate = total > 0 ? Math.round((converted / total) * 100) : 0;
+
+            document.getElementById('totalLeads').textContent = total;
+            document.getElementById('todayLeads').textContent = todayLeads;
+            document.getElementById('weekLeads').textContent = weekLeads;
+            document.getElementById('conversionRate').textContent = rate + '%';
+        }
+
+        // Renderizar tabla con filtros
+        function renderTable() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const status = document.getElementById('statusFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            let filtered = leadsData.filter(lead => {
+                const matchEmail = lead.email.toLowerCase().includes(search);
+                const matchStatus = status === 'all' || lead.estado === status;
+                return matchEmail && matchStatus;
+            });
+
+            // Ordenar
+            filtered.sort((a, b) => {
+                if (sort === 'newest') {
+                    return new Date(b.fecha) - new Date(a.fecha);
+                } else {
+                    return new Date(a.fecha) - new Date(b.fecha);
+                }
+            });
+
+            const tbody = document.getElementById('leadsTableBody');
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                            No se encontraron leads con estos filtros
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(lead => `
+                <tr>
+                    <td>${lead.fecha || 'N/A'}</td>
+                    <td><strong>${lead.email}</strong></td>
+                    <td>${lead.whatsapp || 'No proporcionado'}</td>
+                    <td>
+                        <span class="status-badge ${lead.estado || 'new'}">
+                            ${lead.estado || 'Nuevo'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-whatsapp" onclick="contactLead('${lead.email}')">
+                            📱 Contactar
+                        </button>
+                        <button class="btn" onclick="updateStatus('${lead.email}', 'contacted')">
+                            Marcar contacto
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Función para contactar lead (abre WhatsApp)
+        function contactLead(email) {
+            alert(`📱 Abriendo WhatsApp para contactar a ${email}`);
+            // Aquí podrías abrir WhatsApp Web o enviar mensaje automático
+        }
+
+        // Función para actualizar estado
+        function updateStatus(email, newStatus) {
+            const lead = leadsData.find(l => l.email === email);
+            if (lead) {
+                lead.estado = newStatus;
+                renderTable();
+                updateStats();
+                alert(`✅ Estado actualizado para ${email}`);
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+        document.getElementById('statusFilter').addEventListener('change', renderTable);
+        document.getElementById('sortFilter').addEventListener('change', renderTable);
+
+        // --- CARGAR DATOS AL INICIAR ---
+        loadLeads();
+
+        // Auto-refresh cada 30 segundos
+        setInterval(loadLeads, 30000);
+    </script>
+</body>
+</html>
