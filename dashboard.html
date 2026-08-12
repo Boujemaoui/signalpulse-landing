@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SignalPulse - Dashboard</title>
+    <title>SignalPulse - Mi Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
@@ -23,6 +23,7 @@
             --accent-green: #2ecc71;
             --accent-cyan: #2bc5b4;
             --accent-dark-cyan: #1f9e8e;
+            --accent-red: #e74c3c;
             --border-light: #2a3a4a;
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
             --radius: 16px;
@@ -38,7 +39,7 @@
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 1.5rem;
         }
@@ -48,15 +49,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.25rem 0;
+            padding: 1rem 0;
             border-bottom: 1px solid var(--border-light);
             flex-wrap: wrap;
-            gap: 0.75rem;
+            gap: 1rem;
             margin-bottom: 2rem;
         }
 
         .logo {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 700;
             background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
             -webkit-background-clip: text;
@@ -64,234 +65,298 @@
             background-clip: text;
         }
 
-        .nav-links {
+        .user-info {
             display: flex;
-            gap: 1.5rem;
             align-items: center;
+            gap: 1rem;
         }
 
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-cyan);
-        }
-
-        .badge {
-            background: var(--accent-green);
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
             color: #0b1219;
-            padding: 0.2rem 0.8rem;
+        }
+
+        .user-plan {
+            background: var(--bg-card);
+            padding: 0.3rem 1rem;
             border-radius: 60px;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
+            border: 1px solid var(--accent-cyan);
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .logout-btn:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        /* LAYOUT */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-light);
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
             font-weight: 600;
         }
 
-        /* STATS */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            border: 1px solid var(--border-light);
-        }
-
-        .stat-card .label {
+        .card-subtitle {
             color: var(--text-secondary);
             font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
-        .stat-card .value {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-top: 0.25rem;
-        }
-
-        .stat-card .change {
-            font-size: 0.8rem;
-            color: var(--accent-green);
-            margin-top: 0.25rem;
-        }
-
-        /* FILTROS */
-        .filters {
+        /* WATCHLIST */
+        .watchlist-item {
             display: flex;
-            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .watchlist-item:last-child {
+            border-bottom: none;
+        }
+
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .asset-symbol {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .asset-name {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .asset-price {
+            font-weight: 600;
+            color: var(--accent-green);
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform var(--transition);
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .add-asset-form {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
             flex-wrap: wrap;
-            margin-bottom: 1.5rem;
-            background: var(--bg-secondary);
-            padding: 1rem;
-            border-radius: var(--radius);
-            border: 1px solid var(--border-light);
         }
 
-        .filters input,
-        .filters select {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-light);
-            color: var(--text-primary);
-            padding: 0.5rem 1rem;
-            border-radius: 60px;
-            font-size: 0.9rem;
+        .add-asset-form input {
             flex: 1;
-            min-width: 150px;
+            padding: 0.6rem 1rem;
+            border-radius: 60px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-width: 120px;
         }
 
-        .filters input:focus,
-        .filters select:focus {
+        .add-asset-form input:focus {
             outline: none;
             border-color: var(--accent-cyan);
         }
 
-        /* TABLA */
-        .table-container {
-            background: var(--bg-secondary);
-            border-radius: var(--radius);
-            border: 1px solid var(--border-light);
-            overflow-x: auto;
-            padding: 1rem;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        thead {
-            border-bottom: 2px solid var(--border-light);
-        }
-
-        th {
-            text-align: left;
-            padding: 1rem 0.75rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        td {
-            padding: 0.75rem;
-            border-bottom: 1px solid var(--border-light);
-            color: var(--text-primary);
-        }
-
-        tr:hover {
-            background: var(--bg-card);
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 0.2rem 0.8rem;
+        .btn {
+            padding: 0.6rem 1.5rem;
             border-radius: 60px;
-            font-size: 0.7rem;
+            border: none;
             font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
         }
 
-        .status-badge.new {
+        .btn-primary {
             background: var(--accent-cyan);
             color: #0b1219;
         }
 
-        .status-badge.contacted {
-            background: #f39c12;
-            color: #0b1219;
+        .btn-primary:hover {
+            background: var(--accent-dark-cyan);
+            transform: scale(1.02);
         }
 
-        .status-badge.converted {
+        .btn-success {
             background: var(--accent-green);
             color: #0b1219;
         }
 
-        .btn {
-            padding: 0.4rem 1rem;
-            border-radius: 60px;
-            border: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all var(--transition);
-            background: var(--accent-cyan);
-            color: #0b1219;
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
         }
 
-        .btn:hover {
-            transform: scale(1.05);
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
         }
 
         .btn-danger {
-            background: #e74c3c;
+            background: var(--accent-red);
             color: #fff;
         }
 
-        .btn-whatsapp {
-            background: #25D366;
-            color: #fff;
+        /* SIGNALS */
+        .signal-item {
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--accent-green);
         }
 
-        /* LOADING */
-        .loading {
+        .signal-item.sell {
+            border-left-color: var(--accent-red);
+        }
+
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .signal-type {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .signal-type.buy {
+            color: var(--accent-green);
+        }
+
+        .signal-type.sell {
+            color: var(--accent-red);
+        }
+
+        .signal-confidence {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .signal-reason {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .signal-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .no-signals {
             text-align: center;
             padding: 2rem;
             color: var(--text-secondary);
         }
 
-        .loading::after {
-            content: '...';
-            animation: dots 1.5s steps(4, end) infinite;
+        /* PLAN INFO */
+        .plan-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
         }
 
-        @keyframes dots {
-            0% { content: ''; }
-            25% { content: '.'; }
-            50% { content: '..'; }
-            75% { content: '...'; }
-            100% { content: ''; }
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 3rem;
+        .plan-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
             color: var(--text-secondary);
+            font-size: 0.9rem;
         }
 
-        .empty-state .icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+        .plan-feature .check {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .usage-bar {
+            background: var(--bg-primary);
+            height: 8px;
+            border-radius: 60px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .usage-bar .fill {
+            height: 100%;
+            background: var(--accent-cyan);
+            border-radius: 60px;
+            transition: width 0.6s ease;
         }
 
         /* RESPONSIVE */
         @media (max-width: 640px) {
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
             }
-            .filters {
+            .add-asset-form {
                 flex-direction: column;
             }
-            .filters input,
-            .filters select {
-                min-width: 100%;
-            }
-            .nav-links {
-                font-size: 0.85rem;
-                gap: 0.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
+            .add-asset-form input {
+                width: 100%;
             }
         }
     </style>
@@ -301,260 +366,302 @@
         <!-- NAV -->
         <nav>
             <span class="logo">📊 SignalPulse</span>
-            <div class="nav-links">
-                <a href="#dashboard">Dashboard</a>
-                <a href="#" target="_blank">Landing Page</a>
-                <span class="badge">Beta</span>
+            <div class="user-info">
+                <span class="user-plan">Plan Pro</span>
+                <div class="user-avatar">JD</div>
+                <span style="color: var(--text-secondary);">Juan.dev</span>
+                <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
             </div>
         </nav>
 
-        <!-- STATS -->
-        <div class="stats-grid" id="statsGrid">
-            <div class="stat-card">
-                <div class="label">Total Leads</div>
-                <div class="value" id="totalLeads">0</div>
-                <div class="change">⬆️ Creciendo</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">Hoy</div>
-                <div class="value" id="todayLeads">0</div>
-                <div class="change">📅 Nuevos hoy</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">Esta semana</div>
-                <div class="value" id="weekLeads">0</div>
-                <div class="change">📆 Últimos 7 días</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">Tasa de conversión</div>
-                <div class="value" id="conversionRate">0%</div>
-                <div class="change">🎯 Objetivo: 15%</div>
-            </div>
-        </div>
+        <div class="dashboard-grid">
+            <!-- COLUMNA IZQUIERDA -->
+            <div>
+                <!-- WATCHLIST -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">📋 Mi Watchlist</div>
+                            <div class="card-subtitle">Activos que estás vigilando</div>
+                        </div>
+                        <span style="color: var(--text-secondary); font-size: 0.85rem;">
+                            <span id="assetCount">0</span> activos
+                        </span>
+                    </div>
+                    <div id="watchlistContainer">
+                        <!-- Los activos se cargan aquí -->
+                    </div>
+                    <form class="add-asset-form" onsubmit="addAsset(event)">
+                        <input type="text" id="newAsset" placeholder="Ej: BTC/USDT" required>
+                        <button type="submit" class="btn btn-primary">➕ Añadir</button>
+                    </form>
+                </div>
 
-        <!-- FILTROS -->
-        <div class="filters">
-            <input type="text" id="searchInput" placeholder="🔍 Buscar por email..." />
-            <select id="statusFilter">
-                <option value="all">Todos los estados</option>
-                <option value="new">Nuevo</option>
-                <option value="contacted">Contactado</option>
-                <option value="converted">Convertido</option>
-            </select>
-            <select id="sortFilter">
-                <option value="newest">Más reciente</option>
-                <option value="oldest">Más antiguo</option>
-            </select>
-            <button class="btn" onclick="loadLeads()">🔄 Actualizar</button>
-        </div>
-
-        <!-- TABLA -->
-        <div class="table-container">
-            <div id="loadingMessage" class="loading">Cargando leads</div>
-            <div id="tableContent" style="display: none;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Fecha</th>
-                            <th>Email</th>
-                            <th>WhatsApp</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="leadsTableBody">
-                        <!-- Los datos se cargan aquí dinámicamente -->
-                    </tbody>
-                </table>
+                <!-- SEÑALES RECIENTES -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">📈 Señales recientes</div>
+                            <div class="card-subtitle">Últimas alertas recibidas</div>
+                        </div>
+                        <span style="color: var(--text-secondary); font-size: 0.85rem;">
+                            Últimas 24h: <span id="signalCount">0</span>
+                        </span>
+                    </div>
+                    <div id="signalsContainer">
+                        <!-- Las señales se cargan aquí -->
+                    </div>
+                </div>
             </div>
-            <div id="emptyState" class="empty-state" style="display: none;">
-                <div class="icon">📭</div>
-                <p>No hay leads registrados aún</p>
-                <p style="font-size: 0.85rem; margin-top: 0.5rem;">Comparte tu landing page para empezar a recibir registros</p>
+
+            <!-- COLUMNA DERECHA -->
+            <div>
+                <!-- PLAN -->
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">💎 Mi Plan</div>
+                            <div class="card-subtitle">Suscripción activa</div>
+                        </div>
+                    </div>
+                    <div class="plan-details">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 1.5rem; font-weight: 700;">Pro</span>
+                            <span style="color: var(--accent-cyan);">30 €/mes</span>
+                        </div>
+                        <div class="plan-feature">
+                            <span class="check">✓</span> Hasta 20 activos
+                        </div>
+                        <div class="plan-feature">
+                            <span class="check">✓</span> Análisis prioritario
+                        </div>
+                        <div class="plan-feature">
+                            <span class="check">✓</span> Soporte preferente
+                        </div>
+                        <div style="margin-top: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary);">
+                                <span>Uso: <span id="usageText">0/20</span></span>
+                                <span><span id="usagePercent">0</span>%</span>
+                            </div>
+                            <div class="usage-bar">
+                                <div class="fill" id="usageFill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;">
+                            ⚙️ Gestionar suscripción
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONFIGURACIÓN RÁPIDA -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">⚙️ Preferencias</div>
+                            <div class="card-subtitle">Configura tus alertas</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--text-secondary);">Alertas por WhatsApp</span>
+                            <label style="position: relative; display: inline-block; width: 50px; height: 26px;">
+                                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--accent-cyan); border-radius: 26px; transition: var(--transition);"></span>
+                            </label>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--text-secondary);">Alertas por Email</span>
+                            <label style="position: relative; display: inline-block; width: 50px; height: 26px;">
+                                <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--border-light); border-radius: 26px; transition: var(--transition);"></span>
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="savePreferences()">
+                            💾 Guardar preferencias
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
         // --- CONFIGURACIÓN ---
-        // 🔥 CAMBIA ESTA URL POR LA DE TU N8N PARA OBTENER LEADS
-        const N8N_LEADS_ENDPOINT = "REEMPLAZAR_URL_GET_LEADS";
+        // 🔥 CAMBIA ESTOS ENDPOINTS POR LOS DE N8N
+        const N8N_WATCHLIST_ENDPOINT = "REEMPLAZAR_URL_WATCHLIST";
+        const N8N_SIGNALS_ENDPOINT = "REEMPLAZAR_URL_SIGNALS";
 
-        // Datos de ejemplo (para demostración)
-        const demoLeads = [
-            { fecha: '2026-08-12 14:30', email: 'juan@email.com', whatsapp: '+34 600 111 222', estado: 'new' },
-            { fecha: '2026-08-12 12:15', email: 'maria@email.com', whatsapp: '+34 600 333 444', estado: 'contacted' },
-            { fecha: '2026-08-11 18:45', email: 'carlos@email.com', whatsapp: '+34 600 555 666', estado: 'converted' },
-            { fecha: '2026-08-11 10:20', email: 'ana@email.com', whatsapp: '+34 600 777 888', estado: 'new' },
-            { fecha: '2026-08-10 09:00', email: 'pedro@email.com', whatsapp: '+34 600 999 000', estado: 'new' },
+        // --- DATOS DE EJEMPLO ---
+        const demoWatchlist = [
+            { symbol: 'BTC/USDT', name: 'Bitcoin', price: '62,345 €' },
+            { symbol: 'ETH/USDT', name: 'Ethereum', price: '3,210 €' },
+            { symbol: 'SOL/USDT', name: 'Solana', price: '142 €' },
         ];
 
-        // Estado global
-        let leadsData = [];
+        const demoSignals = [
+            { type: 'COMPRA', asset: 'BTC/USDT', confidence: 'Alta', reason: 'RSI en sobreventa y rebote sobre media de 50', time: 'hace 2 horas' },
+            { type: 'VENTA', asset: 'ETH/USDT', confidence: 'Media', reason: 'Resistencia clave en 3,250 no superada', time: 'hace 5 horas' },
+            { type: 'COMPRA', asset: 'SOL/USDT', confidence: 'Alta', reason: 'Rompe resistencia y volumen aumenta', time: 'hace 8 horas' },
+        ];
+
+        // --- ESTADO ---
+        let watchlist = [];
+        let signals = [];
 
         // --- FUNCIONES ---
 
-        // Cargar leads desde n8n o usar demo
-        async function loadLeads() {
-            const loading = document.getElementById('loadingMessage');
-            const tableContent = document.getElementById('tableContent');
-            const emptyState = document.getElementById('emptyState');
-            
-            loading.style.display = 'block';
-            tableContent.style.display = 'none';
-            emptyState.style.display = 'none';
-
-            try {
-                // Si tienes endpoint real, usa fetch
-                if (N8N_LEADS_ENDPOINT !== "REEMPLAZAR_URL_GET_LEADS") {
-                    const response = await fetch(N8N_LEADS_ENDPOINT);
-                    if (response.ok) {
-                        const data = await response.json();
-                        leadsData = data.leads || [];
-                    } else {
-                        throw new Error('Error al cargar datos');
-                    }
-                } else {
-                    // Usar datos de demo
-                    await new Promise(resolve => setTimeout(resolve, 800));
-                    leadsData = [...demoLeads];
-                }
-
-                // Actualizar estadísticas
-                updateStats();
-
-                // Renderizar tabla
-                renderTable();
-
-                loading.style.display = 'none';
-                if (leadsData.length > 0) {
-                    tableContent.style.display = 'block';
-                } else {
-                    emptyState.style.display = 'block';
-                }
-
-            } catch (error) {
-                console.error('Error:', error);
-                loading.textContent = '❌ Error al cargar datos. Usando datos de ejemplo...';
-                loading.style.display = 'block';
-                leadsData = [...demoLeads];
-                updateStats();
-                renderTable();
-                setTimeout(() => {
-                    loading.style.display = 'none';
-                    tableContent.style.display = 'block';
-                }, 1500);
+        // Cargar watchlist
+        function loadWatchlist() {
+            // Si hay endpoint real, usar fetch
+            if (N8N_WATCHLIST_ENDPOINT !== "REEMPLAZAR_URL_WATCHLIST") {
+                // fetch(N8N_WATCHLIST_ENDPOINT)...
+            } else {
+                watchlist = [...demoWatchlist];
             }
+            renderWatchlist();
         }
 
-        // Actualizar estadísticas
-        function updateStats() {
-            const total = leadsData.length;
-            const today = new Date().toISOString().split('T')[0];
-            const todayLeads = leadsData.filter(l => l.fecha && l.fecha.startsWith(today)).length;
-            
-            // Últimos 7 días
-            const weekAgo = new Date();
-            weekAgo.setDate(weekAgo.getDate() - 7);
-            const weekLeads = leadsData.filter(l => {
-                if (!l.fecha) return false;
-                const date = new Date(l.fecha);
-                return date >= weekAgo;
-            }).length;
-
-            // Tasa de conversión (ejemplo: 10% de los leads se convierten)
-            const converted = leadsData.filter(l => l.estado === 'converted').length;
-            const rate = total > 0 ? Math.round((converted / total) * 100) : 0;
-
-            document.getElementById('totalLeads').textContent = total;
-            document.getElementById('todayLeads').textContent = todayLeads;
-            document.getElementById('weekLeads').textContent = weekLeads;
-            document.getElementById('conversionRate').textContent = rate + '%';
-        }
-
-        // Renderizar tabla con filtros
-        function renderTable() {
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const status = document.getElementById('statusFilter').value;
-            const sort = document.getElementById('sortFilter').value;
-
-            let filtered = leadsData.filter(lead => {
-                const matchEmail = lead.email.toLowerCase().includes(search);
-                const matchStatus = status === 'all' || lead.estado === status;
-                return matchEmail && matchStatus;
-            });
-
-            // Ordenar
-            filtered.sort((a, b) => {
-                if (sort === 'newest') {
-                    return new Date(b.fecha) - new Date(a.fecha);
-                } else {
-                    return new Date(a.fecha) - new Date(b.fecha);
-                }
-            });
-
-            const tbody = document.getElementById('leadsTableBody');
-            
-            if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
-                            No se encontraron leads con estos filtros
-                        </td>
-                    </tr>
+        // Renderizar watchlist
+        function renderWatchlist() {
+            const container = document.getElementById('watchlistContainer');
+            if (watchlist.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📭</div>
+                        <p>No tienes activos vigilados</p>
+                        <p style="font-size: 0.85rem;">Añade tu primer activo arriba</p>
+                    </div>
                 `;
+                document.getElementById('assetCount').textContent = '0';
+                document.getElementById('usageText').textContent = '0/20';
+                document.getElementById('usagePercent').textContent = '0';
+                document.getElementById('usageFill').style.width = '0%';
                 return;
             }
 
-            tbody.innerHTML = filtered.map(lead => `
-                <tr>
-                    <td>${lead.fecha || 'N/A'}</td>
-                    <td><strong>${lead.email}</strong></td>
-                    <td>${lead.whatsapp || 'No proporcionado'}</td>
-                    <td>
-                        <span class="status-badge ${lead.estado || 'new'}">
-                            ${lead.estado || 'Nuevo'}
-                        </span>
-                    </td>
-                    <td>
-                        <button class="btn btn-whatsapp" onclick="contactLead('${lead.email}')">
-                            📱 Contactar
-                        </button>
-                        <button class="btn" onclick="updateStatus('${lead.email}', 'contacted')">
-                            Marcar contacto
-                        </button>
-                    </td>
-                </tr>
+            container.innerHTML = watchlist.map(asset => `
+                <div class="watchlist-item">
+                    <div class="asset-info">
+                        <div>
+                            <div class="asset-symbol">${asset.symbol}</div>
+                            <div class="asset-name">${asset.name}</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="asset-price">${asset.price}</span>
+                        <button class="remove-btn" onclick="removeAsset('${asset.symbol}')">✕</button>
+                    </div>
+                </div>
             `).join('');
+
+            document.getElementById('assetCount').textContent = watchlist.length;
+            const maxAssets = 20;
+            const usage = watchlist.length;
+            const percent = Math.min((usage / maxAssets) * 100, 100);
+            document.getElementById('usageText').textContent = `${usage}/${maxAssets}`;
+            document.getElementById('usagePercent').textContent = Math.round(percent);
+            document.getElementById('usageFill').style.width = percent + '%';
         }
 
-        // Función para contactar lead (abre WhatsApp)
-        function contactLead(email) {
-            alert(`📱 Abriendo WhatsApp para contactar a ${email}`);
-            // Aquí podrías abrir WhatsApp Web o enviar mensaje automático
+        // Añadir activo
+        function addAsset(e) {
+            e.preventDefault();
+            const input = document.getElementById('newAsset');
+            const symbol = input.value.trim().toUpperCase();
+            
+            if (!symbol) return;
+            if (watchlist.some(a => a.symbol === symbol)) {
+                alert('❌ Este activo ya está en tu watchlist');
+                return;
+            }
+
+            watchlist.push({
+                symbol: symbol,
+                name: symbol.split('/')[0] || symbol,
+                price: '-- €'
+            });
+
+            renderWatchlist();
+            input.value = '';
+            input.focus();
+
+            // Simular éxito
+            alert(`✅ ${symbol} añadido a tu watchlist`);
         }
 
-        // Función para actualizar estado
-        function updateStatus(email, newStatus) {
-            const lead = leadsData.find(l => l.email === email);
-            if (lead) {
-                lead.estado = newStatus;
-                renderTable();
-                updateStats();
-                alert(`✅ Estado actualizado para ${email}`);
+        // Eliminar activo
+        function removeAsset(symbol) {
+            if (!confirm(`¿Eliminar ${symbol} de tu watchlist?`)) return;
+            watchlist = watchlist.filter(a => a.symbol !== symbol);
+            renderWatchlist();
+        }
+
+        // Cargar señales
+        function loadSignals() {
+            if (N8N_SIGNALS_ENDPOINT !== "REEMPLAZAR_URL_SIGNALS") {
+                // fetch(N8N_SIGNALS_ENDPOINT)...
+            } else {
+                signals = [...demoSignals];
+            }
+            renderSignals();
+        }
+
+        // Renderizar señales
+        function renderSignals() {
+            const container = document.getElementById('signalsContainer');
+            if (signals.length === 0) {
+                container.innerHTML = `
+                    <div class="no-signals">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔮</div>
+                        <p>No hay señales recientes</p>
+                        <p style="font-size: 0.85rem;">Las señales aparecerán aquí cuando se generen</p>
+                    </div>
+                `;
+                document.getElementById('signalCount').textContent = '0';
+                return;
+            }
+
+            container.innerHTML = signals.map(signal => `
+                <div class="signal-item ${signal.type === 'VENTA' ? 'sell' : ''}">
+                    <div class="signal-header">
+                        <span class="signal-type ${signal.type === 'VENTA' ? 'sell' : 'buy'}">
+                            ${signal.type === 'VENTA' ? '🔴' : '🟢'} ${signal.type}
+                        </span>
+                        <span class="signal-confidence">${signal.asset} · Confianza: ${signal.confidence}</span>
+                    </div>
+                    <div class="signal-reason">${signal.reason}</div>
+                    <div class="signal-time">⏱️ ${signal.time}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('signalCount').textContent = signals.length;
+        }
+
+        // Guardar preferencias
+        function savePreferences() {
+            alert('✅ Preferencias guardadas correctamente');
+        }
+
+        // Cerrar sesión
+        function logout() {
+            if (confirm('¿Cerrar sesión?')) {
+                alert('👋 Sesión cerrada. Redirigiendo a la landing page...');
+                window.location.href = '/';
             }
         }
 
-        // --- EVENT LISTENERS ---
-        document.getElementById('searchInput').addEventListener('input', renderTable);
-        document.getElementById('statusFilter').addEventListener('change', renderTable);
-        document.getElementById('sortFilter').addEventListener('change', renderTable);
+        // --- INICIALIZAR ---
+        loadWatchlist();
+        loadSignals();
 
-        // --- CARGAR DATOS AL INICIAR ---
-        loadLeads();
+        // Auto-refresh cada 60 segundos
+        setInterval(() => {
+            loadSignals();
+        }, 60000);
 
-        // Auto-refresh cada 30 segundos
-        setInterval(loadLeads, 30000);
+        console.log('📊 Dashboard de SignalPulse cargado');
+        console.log(`📋 ${watchlist.length} activos vigilados`);
+        console.log(`📈 ${signals.length} señales recientes`);
     </script>
 </body>
 </html>
